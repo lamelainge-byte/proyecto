@@ -1,0 +1,133 @@
+### Variables
+@baseUrl = http://localhost:8080/api
+@contentType = application/json
+
+### 1. Obtener todos los filtros disponibles
+GET {{baseUrl}}/filtros
+Content-Type: {{contentType}}
+
+### 2. Obtener todas las ciudades
+GET {{baseUrl}}/ciudades
+Content-Type: {{contentType}}
+
+### 3. Obtener todas las modalidades
+GET {{baseUrl}}/modalidades
+Content-Type: {{contentType}}
+
+### 4. Obtener todas las especialidades
+GET {{baseUrl}}/especialidades
+Content-Type: {{contentType}}
+
+### 5. Obtener todas las condiciones
+GET {{baseUrl}}/condiciones
+Content-Type: {{contentType}}
+
+### 6. Obtener todos los psicólogos
+GET {{baseUrl}}/psicologos
+Content-Type: {{contentType}}
+
+### 7. Crear un nuevo psicólogo
+POST {{baseUrl}}/psicologos
+Content-Type: {{contentType}}
+
+{
+    "imagen": "psicologo1.jpg",
+    "nombrePsicologo": "Dr. María González",
+    "idCiudad": 1,
+    "idModalidad": 2,
+    "costoPsicologo": 75000.00,
+    "idEspecialidad": 2,
+    "numeroPsicologo": "3001234567",
+    "correoPsicologo": "maria.gonzalez@email.com",
+    "idOtrasCond": 1,
+    "tarjetaPsicologo": "1234567",
+    "tarjetaEntidad": "Colegio Colombiano de Psicólogos",
+    "horarioPsicologo": "Lunes a Viernes de 8:00 AM a 6:00 PM",
+    "especialidadesIds": [2, 4],
+    "condicionesIds": [1, 3]
+}
+
+### 8. Obtener psicólogo por ID (reemplaza {id} con un ID válido)
+GET {{baseUrl}}/psicologos/1
+Content-Type: {{contentType}}
+
+### 9. Buscar psicólogos por nombre
+GET {{baseUrl}}/psicologos/search/name?nombre=María
+Content-Type: {{contentType}}
+
+### 10. Buscar psicólogos con filtros
+GET {{baseUrl}}/psicologos/search?idCiudad=1&idModalidad=2&costoMin=50000&costoMax=100000
+Content-Type: {{contentType}}
+
+### 11. Actualizar psicólogo (reemplaza {id} con un ID válido)
+PUT {{baseUrl}}/psicologos/1
+Content-Type: {{contentType}}
+
+{
+    "imagen": "psicologo1_actualizado.jpg",
+    "nombrePsicologo": "Dr. María González Actualizada",
+    "idCiudad": 1,
+    "idModalidad": 2,
+    "costoPsicologo": 80000.00,
+    "idEspecialidad": 2,
+    "numeroPsicologo": "3001234567",
+    "correoPsicologo": "maria.gonzalez.actualizada@email.com",
+    "idOtrasCond": 1,
+    "tarjetaPsicologo": "1234567",
+    "tarjetaEntidad": "Colegio Colombiano de Psicólogos",
+    "horarioPsicologo": "Lunes a Viernes de 8:00 AM a 7:00 PM",
+    "especialidadesIds": [2, 4, 5],
+    "condicionesIds": [1, 3, 6]
+}
+
+### 12. Obtener todos los servicios
+GET {{baseUrl}}/servicios
+Content-Type: {{contentType}}
+
+### 13. Buscar servicios gratuitos
+GET {{baseUrl}}/servicios/gratuitos
+Content-Type: {{contentType}}
+
+### 14. Buscar servicios por ciudad
+GET {{baseUrl}}/servicios/ciudad/1
+Content-Type: {{contentType}}
+
+### 15. Buscar servicios por modalidad
+GET {{baseUrl}}/servicios/modalidad/1
+Content-Type: {{contentType}}
+
+### 16. Crear nueva ciudad
+POST {{baseUrl}}/ciudades
+Content-Type: {{contentType}}
+
+{
+    "nombreCiudad": "Nueva Ciudad"
+}
+
+### 17. Crear nueva modalidad
+POST {{baseUrl}}/modalidades
+Content-Type: {{contentType}}
+
+{
+    "nombreModalidad": "Nueva Modalidad"
+}
+
+### 18. Crear nueva especialidad
+POST {{baseUrl}}/especialidades
+Content-Type: {{contentType}}
+
+{
+    "nombreEspecialidad": "Nueva Especialidad"
+}
+
+### 19. Crear nueva condición
+POST {{baseUrl}}/condiciones
+Content-Type: {{contentType}}
+
+{
+    "nombreOtrasCond": "Nueva Condición"
+}
+
+### 20. Eliminar psicólogo (reemplaza {id} con un ID válido)
+DELETE {{baseUrl}}/psicologos/1
+Content-Type: {{contentType}}
